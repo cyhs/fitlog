@@ -8,8 +8,11 @@
 <script>
 var q=new URLSearchParams(location.search);
 var t=q.get('to')==='cardio'?'cardio':'strength';
-var d=q.get('date');
-var u='fitlog://'+t+(d?'?date='+encodeURIComponent(d):'');
+var p=new URLSearchParams();
+if(q.get('date'))p.set('date',q.get('date'));
+if(t==='strength'&&q.get('exercise'))p.set('exercise',q.get('exercise'));
+var s=p.toString();
+var u='fitlog://'+t+(s?'?'+s:'');
 document.getElementById('go').href=u;
 location.href=u;
 </script></body></html>
