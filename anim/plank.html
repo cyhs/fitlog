@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棒式 Plank</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#14171c,#e9ecef);--muted:light-dark(#5b6470,#9aa3ad);--ghost:light-dark(#c3cad3,#4b545f);--eq:light-dark(#e3e7ec,#262c34);--mv:light-dark(#1d6fe0,#62a8ff);--err:light-dark(#d4283b,#ff6b7a);--acc:light-dark(#e8501a,#ff7a45)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"PingFang TC",sans-serif}
+svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+p{margin:6px 12px;color:var(--muted);font-size:13px;text-align:center}
+polyline{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.a polyline{stroke:var(--ghost)}.a .hd,.a .wt{fill:var(--ghost)}
+.b polyline{stroke:var(--ink)}.b .hd,.b .wt{fill:var(--ink)}
+.x polyline{stroke:var(--err);stroke-dasharray:7 7;stroke-width:4}
+.cab{stroke:var(--muted);stroke-width:1.6;fill:none}.eq{fill:var(--eq)}.fl{stroke:var(--eq);stroke-width:3}
+.mv{stroke:var(--mv);stroke-width:3.5;fill:none;marker-end:url(#ah)}
+svg[data-id=calf] polyline:first-of-type{stroke-width:2}svg[data-id=calf] .b polyline:first-of-type{fill:var(--ink)}svg[data-id=calf] .a polyline:first-of-type{fill:var(--ghost)}
+text{font:13px system-ui,sans-serif;fill:var(--muted)}text.e{fill:var(--err);font-weight:700}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mv)"/></marker></defs></svg>
+<svg id="fig" viewBox="0 0 240 160" role="img" aria-label="棒式動作示意圖"></svg>
+<p>紅色虛線是常見錯誤姿勢</p>
+<script>const d={"id":"plank","n":"棒式","en":"Plank","b":{"h":[44,100],"p":[[[58,108],[128,124],[200,142],[206,150]],[[58,108],[60,146],[88,148]]]},"x":{"p":[[[58,108],[128,140],[200,142]]]},"t":[[120,158,"錯：腰塌","e"]]};
+{
+const pl=l=>'<polyline points="'+l.map(p=>p.join(',')).join(' ')+'"/>';
+const pose=(p,k)=>p?'<g class="'+k+'">'+(p.c||[]).map(l=>'<polyline class="cab" points="'+l.map(q=>q.join(',')).join(' ')+'"/>').join('')+p.p.map(pl).join('')+(p.h?'<circle class="hd" cx="'+p.h[0]+'" cy="'+p.h[1]+'" r="9"/>':'')+(p.w||[]).map(w=>'<circle class="wt" cx="'+w[0]+'" cy="'+w[1]+'" r="6"/>').join('')+(p.r||[]).map(w=>'<circle class="eq" cx="'+w[0]+'" cy="'+w[1]+'" r="7"/>').join('')+'</g>':'';
+const arr=a=>typeof a==='string'?'<path class="mv" d="'+a+'"/>':'<line class="mv" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+a[2]+'" y2="'+a[3]+'"/>';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const anim=d.a&&!RM;
+const svg=document.getElementById('fig');svg.dataset.id=d.id;
+svg.innerHTML='<line class="fl" x1="6" y1="151" x2="234" y2="151"/>'+(d.eq||'')+(anim?pose(d.a,'b anim'):pose(d.a,'a')+pose(d.b,'b'))+pose(d.x,'x')+(d.a?'':pose(d.b,'b'))+(d.arr||[]).map(arr).join('')+(d.top||'')+(d.t||[]).map(t=>'<text x="'+t[0]+'" y="'+t[1]+'" class="'+(t[3]||'')+'">'+t[2]+'</text>').join('');
+if(anim){const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2,mix=(p,q,t)=>p+(q-p)*t,fl=p=>({l:[...(p.c||[]),...p.p],o:[p.h,...(p.w||[]),...(p.r||[])].filter(Boolean)});
+const A=fl(d.a),B=fl(d.b),g=svg.querySelector('.anim'),L=[...g.querySelectorAll('polyline')],O=[...g.querySelectorAll('circle')],[t1,h1,t2,h2]=d.tm||[1.1,.4,1.8,.5],T=t1+h1+t2+h2;
+let last=0,clock=0;const draw=u=>{L.forEach((el,i)=>el.setAttribute('points',A.l[i].map((pt,j)=>{const q=B.l[i][j];return mix(pt[0],q[0],u).toFixed(1)+','+mix(pt[1],q[1],u).toFixed(1)}).join(' ')));O.forEach((el,i)=>{el.setAttribute('cx',mix(A.o[i][0],B.o[i][0],u).toFixed(1));el.setAttribute('cy',mix(A.o[i][1],B.o[i][1],u).toFixed(1))})};
+const loop=ts=>{if(last)clock+=(ts-last)/1000;last=ts;const t=clock%T;draw(t<t1?ease(t/t1):t<t1+h1?1:t<t1+h1+t2?1-ease((t-t1-h1)/t2):0);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}</script>
+</body></html>
